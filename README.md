@@ -1,0 +1,1 @@
+# takomaru-trading.github.io
