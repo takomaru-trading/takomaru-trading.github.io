@@ -222,7 +222,12 @@ o.querySelector('#camcx').onclick=()=>camShut();
 o.querySelector('#camok').onclick=()=>{const cs=[...o.querySelectorAll('.camc')];if(!cs.length){camShut();return}
 cs.forEach(c=>{const it={id:uid(),date:'',desc:'',size:'',price:'',pcs:'',box:'',bsz:'',kpb:'',wpb:'',nbox:'',cust:'',photos:[]};c.querySelectorAll('input[data-k]').forEach(i=>{it[i.dataset.k]=i.value.trim()});b.items.push(it)});
 camShut();save();render();alert(cs.length+' items added 追加しました')}}
-async function dl(name,data){try{const d=await claude.use('downloads');if(!d){alert('Downloads are unavailable in this view. ダウンロードできません');return false}await d.save({filename:name,data});return true}catch(e){if(e&&e.code!=='declined')alert('Save failed 保存失敗: '+(e.message||e.code));return false}}
+const MIME={pdf:'application/pdf',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',json:'application/json',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',csv:'text/csv',txt:'text/plain'};
+async function dlWeb(name,data){const ext=(name.split('.').pop()||'').toLowerCase(),type=MIME[ext]||'application/octet-stream',blob=data instanceof Blob?data:new Blob([data],{type});
+const touch=navigator.maxTouchPoints>1&&/Mac|iPad|iPhone|Android/i.test(navigator.userAgent);
+if(touch&&navigator.canShare){const f=new File([blob],name,{type});try{if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e&&e.name==='AbortError')return false}}
+const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true}
+async function dl(name,data){if(typeof claude==='undefined'||!claude||!claude.use)return dlWeb(name,data);try{const d=await claude.use('downloads');if(!d){alert('Downloads are unavailable in this view. ダウンロードできません');return false}await d.save({filename:name,data});return true}catch(e){if(e&&e.code!=='declined')alert('Save failed 保存失敗: '+(e.message||e.code));return false}}
 /* restore handler: see project block */
 /* ---- Excel export ---- */
 const isTm=b=>b.kind?b.kind==='tama':/tamasaba/i.test(b.name||''),grp=b=>(isTm(b)?1:0)+(b.azu?2:0),GN=['Nishikigoi','Goldfish','Nishikigoi (Azukari)','Goldfish (Azukari)'];
