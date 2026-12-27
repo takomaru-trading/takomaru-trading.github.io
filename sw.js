@@ -1,6 +1,6 @@
 /* Offline support: the app shell is fetched fresh when online (so updates arrive
    by themselves) and served from the cache when offline. Supabase calls are never cached. */
-const C = 'takomaru-v3';
+const C = 'takomaru-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'];
 self.addEventListener('install', e => {
