@@ -248,11 +248,11 @@ const np=inc?Math.max(1,...S.breeders.flatMap(b=>b.items.map(i=>(i.photos||[]).l
 O.columns=cols.map(c=>({width:c[1]}));O.mergeCells(1,1,1,nc);O.getCell('A1').value='購入品一覧 Purchase Order List — All Breeders';O.getCell('A1').font={name:'MS PMincho',size:14,bold:true};O.getRow(1).height=26;
 cols.forEach((c,i)=>{const x=O.getCell(3,i+1);x.value=c[0];H(x,9);x.border=bd});O.getRow(3).height=30;
 r=4;for(const b of order){O.mergeCells(r,1,r,nc);const c=O.getCell(r,1);c.value=`No. ${b.no}     ${fn(b)}`;c.font={name:'MS PMincho',size:11,bold:true};c.fill=band;c.alignment={indent:1,vertical:'middle'};O.getRow(r).height=20;r++;
-for(const i of b.items){const ld=SY.get(i),g=ld||i,az=AZ.has(i)||NS.has(i),sz=i.size||'';const v=[i.date?new Date(i.date+'T00:00:00'):'',i.desc,sz,has(i.tot)?'-':(i.price===''?'':num(i.price)),i.pcs===''?'':num(i.pcs),az?'':i.box,az?'':g.bsz,az?'':g.kpb,az||g.wpb===''||g.wpb==null?'':num(g.wpb),az?'':(ld?bx(ld):(bx(i)||'')),tw(i)||'',(i.price===''&&i.pcs===''&&!has(i.tot))?'':tp(i)];
-for(let k=0;k<np;k++)v.push('');v.push(i.cust);v.forEach((x,k)=>{const c=O.getCell(r,k+1);c.value=x;c.border=bd;c.font={name:'MS PMincho',size:10,color:ld&&k>=6&&k<=9?{argb:'FF1565C0'}:undefined};c.alignment={vertical:'middle',horizontal:k==1||k==nc-1?'left':(k==3||k==11?'right':'center'),wrapText:k==1||k==nc-1};if(k==0)c.numFmt='dd-mmm-yy';if(k==3||k==11)c.numFmt='#,##0;-#,##0;;@'});
+for(const i of b.items){const ld=SY.get(i),g=ld||i,az=AZ.has(i)||NS.has(i),sz=i.size||'';const v=[i.date?dOf(i.date):'',i.desc,sz,has(i.tot)?'-':(i.price===''?'':num(i.price)),i.pcs===''?'':num(i.pcs),az?'':i.box,az?'':g.bsz,az?'':g.kpb,az||g.wpb===''||g.wpb==null?'':num(g.wpb),az?'':(ld?bx(ld):(bx(i)||'')),tw(i)||'',(i.price===''&&i.pcs===''&&!has(i.tot))?'':tp(i)];
+for(let k=0;k<np;k++)v.push('');v.push(i.cust);v.forEach((x,k)=>{const c=O.getCell(r,k+1);c.value=x;c.border=bd;c.font={name:'MS PMincho',size:10,color:ld&&k>=6&&k<=9?{argb:'FF1565C0'}:undefined};c.alignment={vertical:'bottom',horizontal:k==1||k==nc-1?'left':(k==3||k==11?'right':'center'),wrapText:k==1||k==nc-1};if(k==0)c.numFmt='[$-409]dd-mmm-yy';if(k==3||k==11)c.numFmt='#,##0;-#,##0;;@'});
 O.getCell(r,nc).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFFCC'}};
 O.getRow(r).height=(np&&(i.photos||[]).length)?64:(String(i.desc).length>38?28:18);
-if(np){let k=0;for(const p of (i.photos||[]).slice(0,np)){const d=await imgDim(p),s=Math.min(78/d[0],80/d[1]),id=W.addImage({base64:p,extension:'jpeg'});O.addImage(id,{tl:{col:nc-1-np+k+.05,row:r-1+.05},ext:{width:Math.round(d[0]*s),height:Math.round(d[1]*s)},editAs:'oneCell'});k++}}r++;if(ac(i)){const rw=['','→ Azukari Cost','',(has(i.act)?'-':(has(i.acu)?num(i.acu):'')),(!has(i.act)&&has(i.acu)?num(i.pcs):''),'','','','','','',ac(i)];rw.forEach((x,k)=>{const c=O.getCell(r,k+1);c.value=x;c.border=bd;c.font={name:'MS PMincho',size:10};c.alignment={vertical:'middle',horizontal:(k==11||k==3)?'right':(k==1?'left':'center')};if(k==11||k==3)c.numFmt='#,##0'});for(let k=13;k<=nc;k++)O.getCell(r,k).border=bd;O.getCell(r,nc).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFFCC'}};O.getRow(r).height=18;r++}}}
+if(np){let k=0;for(const p of (i.photos||[]).slice(0,np)){const d=await imgDim(p),s=Math.min(78/d[0],80/d[1]),id=W.addImage({base64:p,extension:'jpeg'});O.addImage(id,{tl:{col:nc-1-np+k+.05,row:r-1+.05},ext:{width:Math.round(d[0]*s),height:Math.round(d[1]*s)},editAs:'oneCell'});k++}}r++;if(ac(i)){const rw=['','→ Azukari Cost','',(has(i.act)?'-':(has(i.acu)?num(i.acu):'')),(!has(i.act)&&has(i.acu)?num(i.pcs):''),'','','','','','',ac(i)];rw.forEach((x,k)=>{const c=O.getCell(r,k+1);c.value=x;c.border=bd;c.font={name:'MS PMincho',size:10};c.alignment={vertical:'bottom',horizontal:(k==11||k==3)?'right':(k==1?'left':'center')};if(k==11||k==3)c.numFmt='#,##0;-#,##0;;@'});for(let k=13;k<=nc;k++)O.getCell(r,k).border=bd;O.getCell(r,nc).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFFCC'}};O.getRow(r).height=18;r++}}}
 const buf=await W.xlsx.writeBuffer();const D=new Date(),p2=n=>String(n).padStart(2,'0'),nm=(pnm()||'project').replace(/[^\p{L}\p{N} ._-]+/gu,'_').trim()||'project';await dl(nm+'_'+(XCUST?'customer':'breeder')+'_'+p2(D.getFullYear()%100)+p2(D.getMonth()+1)+p2(D.getDate())+'.xlsx',buf)}
 /* export handler: see project block */
 /* ===== Excel-sheet engine: layout comes from the sample workbook (SPEC) ===== */
@@ -609,20 +609,27 @@ const lim=hid?36:33;for(let r=14;r<=lim;r++){ws.getCell(shA('E'+r)).value=null;f
 if(!hid){fm('J',34,'IF(N(I34)=0,"","pcs")');fm('T',34,'IF(N(S34)=0,"","kg")');fm('U',34,'IF(N(V34)=0,"","¥")')}
 const zf=nf=>nf.includes('"-"')?nf.replace(/;_-\* "-"_-;/,';;'):(nf==='General'?'0;-0;;@':(/^0_\)/.test(nf)?nf+';':nf));
 [...Array.from({length:lim-13},(_,i)=>14+i).flatMap(r=>['H'+r,'S'+r,'V'+r]),'I34','R34','S34','V34','W35','W36'].forEach(a=>{const t=SP.cells[shA(a)];if(t)ws.getCell(shA(a)).numFmt=zf(sty(t[0])[4])});
-xlMerge(ws,SP.merges.concat(F.mer.map(shR),F.merA));xlLogo(W,ws,SP);return ws}
+xlMerge(ws,SP.merges.concat(F.mer.map(shR),F.merA));
+/* customer copy (right half): units only when the row has data */
+for(let r=14;r<=Math.min(lim,33);r++){ws.getCell('AD'+r).value=null;['G','H','K','N','P','R','U','V'].forEach(L=>{const C=cLet(cIdx(L)+24);ws.getCell(C+r).value={formula:`IF(${L}${r}="","",${L}${r})`}})}
+if(!hid){ws.getCell('AI34').value={formula:'IF(N(AH34)=0,"","pcs")'};ws.getCell('AS34').value={formula:'IF(N(AR34)=0,"","kg")'};ws.getCell('AT34').value={formula:'IF(N(AU34)=0,"","¥")'}}
+/* list rows: bottom aligned */
+for(let r=14;r<=lim;r++)for(let c=1;c<=48;c++){const x=ws.getCell(r,c);x.alignment={...(x.alignment||{}),vertical:'bottom'}}
+xlLogo(W,ws,{imgs:[[22,2,19050,171450,150,29],[46,2,47625,142875,150,29]]});return ws}
 function xlSumary(W,list){const SS=SPEC.S,n=list.length,ws=W.addWorksheet('Sumary',{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.7087,right:.7087,top:.748,bottom:.748,header:.315,footer:.315},printArea:'A6:L'+(12+n)}});
 Object.entries(SS.cw).forEach(([l,w])=>{ws.getColumn(l).width=w});
 const put=(r,sr,mod)=>{for(let c=1;c<=13;c++){const l=cLet(c),s=SS.cells[l+sr];if(!s)continue;if(XCUST&&(l==='I'||l==='J'||l==='K'||sr===55))continue;const x=ws.getCell(l+r);xlStyle(x,s[0]);const v=mod&&mod[l]!==undefined?mod[l]:s[1];if(v!==undefined&&v!==null)x.value=xlVal(v)}ws.getRow(r).height=SS.rh[sr]};
 const sm=sumInfo();for(let r=1;r<=8;r++)put(r,r,sm[r]);
-list.forEach((it,k)=>{const r=9+k,ref=c=>qn(it.names[it.names.length-1])+'!'+c,f=qn(it.names[0]);put(r,9,{A:'='+f+'!'+shA('W1'),B:'='+ref(shA('I34')),C:'='+f+'!'+shA('A3'),D:'='+ref(shA('R34')),E:'='+ref(shA('S34')),G:'='+ref(shA('V34')),I:'='+ref(shA('W35')),J:'='+ref(shA('W36')),K:`=SUM(G${r}*0.1)`})});
-const t0=9+n;[52,53,54,55,56].forEach((s,i)=>{const mod={};if(s===53)['B','D','E','G',...(XCUST?[]:['I','J','K'])].forEach(l=>{mod[l]=`=SUM(${l}9:${l}${t0})`});put(t0+i,s,mod)});
+list.forEach((it,k)=>{const r=9+k,ref=c=>qn(it.names[it.names.length-1])+'!'+c,f=qn(it.names[0]);put(r,9,{A:'='+f+'!'+shA('W1'),B:'='+ref(shA('I34')),C:'='+f+'!'+shA('A3'),D:'='+ref(shA('R34')),E:'='+ref(shA('S34')),F:`=IF(N(E${r})=0,"","KG")`,G:'='+ref(shA('V34')),I:'='+ref(shA('W35')),J:'='+ref(shA('W36')),K:`=SUM(G${r}*0.1)`})});
+const t0=9+n;[52,53,54,55,56].forEach((s,i)=>{const mod={};if(s===53){['B','D','E','G',...(XCUST?[]:['I','J','K'])].forEach(l=>{mod[l]=`=SUM(${l}9:${l}${t0})`});mod.F=`=IF(N(E${t0+i})=0,"","KG")`}put(t0+i,s,mod)});
+for(let r=9;r<=t0+1;r++)for(let c=1;c<=12;c++){const x=ws.getCell(r,c);x.alignment={...(x.alignment||{}),vertical:'bottom'}}
 xlMerge(ws,SS.merges);xlLogo(W,ws,SS)}
 function xlSum(W,names,all){const U=SPEC.U,ws=W.addWorksheet('Sum');Object.entries(U.cw).forEach(([l,w])=>{ws.getColumn(l).width=w});
 const tot=(c,ns)=>'=SUM('+(ns||names).map(n=>qn(n)+'!'+c).join(',')+')',mod={B1:tot(shA('V34')),B2:tot(shA('W35')),B6:tot(shA('I34')),B7:tot(shA('R34')),B8:tot(shA('S34')),B11:tot(shA('AT34'),all)};
 Object.entries(U.cells).forEach(([a,c])=>{const x=ws.getCell(a);xlStyle(x,c[0]);const v=mod[a]!==undefined?mod[a]:c[1];if(v!==undefined&&v!==null)x.value=xlVal(v)});for(const r in U.rh)ws.getRow(+r).height=U.rh[r]}
 function buildSpecSheets(W,order){rebuild();W.calcProperties={fullCalcOnLoad:true};const used={sumary:1,sum:1,'order list':1},list=[];
 order.forEach(b=>{const pgs=paginate(rowsOf(b)),base=(String(b.no||'x').replace(/[\\\/?*\[\]:]/g,'-').slice(0,24))||'x';let u=base,i=2;while(used[u.toLowerCase()])u=base+'_'+i++;used[u.toLowerCase()]=1;list.push({b,pgs,names:pgs.map((_,p)=>p?u+' ('+(p+1)+')':u)})});
-xlSumary(W,list);if(!XCUST)xlSum(W,list.map(x=>x.names[x.names.length-1]),list.flatMap(x=>x.names));list.forEach(x=>x.pgs.forEach((pg,p)=>xlPage(W,x.names[p],x.b,pg,p,x.pgs.length,x.names.slice(0,p))))}
+xlSumary(W,list);list.forEach(x=>x.pgs.forEach((pg,p)=>xlPage(W,x.names[p],x.b,pg,p,x.pgs.length,x.names.slice(0,p))))}
 
 document.addEventListener('change',e=>{const t=e.target,b=cur();if(!b)return;
 if(t.dataset.bf==='no'){const m=noMsg(b,t.value);if(m){t.value=b.no;t.classList.remove('miss');const w=$('nowarn');if(w)w.textContent='';alert('Sheet No. not changed \u2014 '+(String(t.value).trim()?'':'')+'it must be unique \u5909\u66f4\u3055\u308c\u307e\u305b\u3093\u3067\u3057\u305f')}return}
